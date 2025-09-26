@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Nannu - Ice Cream Vending Machine</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd8e4, #aef0d1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #663344;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    user-select: none;
+  }
+
+  h1 {
+    font-size: 3.7rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 700;
+    color: #d6336c;
+    text-shadow: 2px 2px 8px #9a1f4d;
+  }
+
+  .vending-machine {
+    width: 320px;
+    background: #fce4ec;
+    border-radius: 25px;
+    box-shadow:
+      inset 0 0 20px #f8bbd0,
+      0 8px 20px rgba(181, 19, 89, 0.5);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .ice-cream-slot {
+    background: #ffdce3;
+    border-radius: 20px;
+    border: 3px solid #f06292;
+    font-size: 60px;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #da5d87;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    user-select: none;
+  }
+
+  .ice-cream-slot:hover {
+    transform: scale(1.15);
+    border-color: #ec407a;
+    box-shadow: 0 6px 25px #f48fb1;
+  }
+
+  .selected {
+    border-color: #c2185b !important;
+    box-shadow: 0 0 16px 8px #ad1457;
+    transform: scale(1.3);
+  }
+
+  .your-choice-container {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .your-choice-label {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ad1457;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 3px #5a1a3f;
+  }
+
+  /* Large ice cream emoji displayed as your choice */
+  .your-choice-icecream {
+    font-size: 100px;
+    user-select: none;
+    filter: drop-shadow(0 0 7px #bb7da0);
+    transition: filter 0.4s ease;
+  }
+
+  /* Different color filters for flavors */
+  .flavor-strawberry {
+    filter: drop-shadow(0 0 8px #e44873) brightness(1.2) saturate(1.3);
+  }
+  .flavor-chocolate {
+    filter: drop-shadow(0 0 8px #5e3b1a) brightness(0.85) saturate(1.1);
+  }
+  .flavor-vanilla {
+    filter: drop-shadow(0 0 8px #f5f1d3) brightness(1.3) saturate(1.1);
+  }
+  .flavor-mango {
+    filter: drop-shadow(0 0 8px #f2b518) brightness(1.4) saturate(1.5);
+  }
+  .flavor-blueberry {
+    filter: drop-shadow(0 0 8px #484eb3) brightness(1.05) saturate(1.3);
+  }
+  .flavor-mint {
+    filter: drop-shadow(0 0 8px #48b394) brightness(1.2) saturate(1.4);
+  }
+
+  .hamster-container {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .hamster {
+    font-size: 80px;
+    filter: drop-shadow(0 4px 3px #914a65);
+  }
+  .hamster-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 5px;
+    color: #f798b1;
+    text-shadow: 1px 1px 2px #754050;
+  }
+
+  .letter {
+    max-width: 700px;
+    background: #ffdae3;
+    border-radius: 25px;
+    box-shadow: inset 15px 20px 40px #dca1b4;
+    padding: 40px 50px;
+    font-family: 'Georgia', serif;
+    font-size: 1.9rem;
+    line-height: 1.7;
+    color: #883249;
+    white-space: pre-wrap;
+    user-select: text;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>🍦 Happy Birthday Nannu! 🎉</h1>
+
+<div class="hamster-container" aria-live="polite">
+  <div class="hamster" aria-label="Hamster helper" role="img">🐹</div>
+  <div class="hamster-text">Pick your favorite ice cream flavor!</div>
+</div>
+
+<div class="vending-machine" aria-label="Ice cream vending machine selection">
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Strawberry flavor">🍓</div>
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Chocolate flavor">🍫</div>
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Vanilla flavor">🍨</div>
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Mango flavor">🥭</div>
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Blueberry flavor">🫐</div>
+  <div class="ice-cream-slot" tabindex="0" role="button" aria-pressed="false" aria-label="Mint flavor">🌿</div>
+</div>
+
+<div class="your-choice-container" aria-live="polite">
+  <div class="your-choice-label">Your Ice Cream Choice:</div>
+  <div class="your-choice-icecream flavor-vanilla" id="yourChoice" aria-label="Chosen ice cream" role="img">
+    🍦
+  </div>
+</div>
+
+<div class="letter" aria-label="Birthday message">
+  Dear Nannu,
+
+  Very Hapoy Birthday Nannu unhealthy zada mat khana aaj nannuuuu     allah aapki har wish puri kare nannu mwre aankho ke taare very happy birthday nannu   im so lucjy to have you in my life 
+</div>
+
+<script>
+  const slots = document.querySelectorAll('.ice-cream-slot');
+  const yourChoice = document.getElementById('yourChoice');
+
+  const flavorClassMap = {
+    'Strawberry': 'flavor-strawberry',
+    'Chocolate': 'flavor-chocolate',
+    'Vanilla': 'flavor-vanilla',
+    'Mango': 'flavor-mango',
+    'Blueberry': 'flavor-blueberry',
+    'Mint': 'flavor-mint'
+  };
+
+  slots.forEach(slot => {
+    slot.addEventListener('click', () => {
+      // Remove previous selection
+      slots.forEach(s => {
+        s.classList.remove('selected');
+        s.setAttribute('aria-pressed', 'false');
+      });
+      slot.classList.add('selected');
+      slot.setAttribute('aria-pressed', 'true');
+
+      // Determine flavor name from aria-label (e.g. "Strawberry flavor")
+      let flavorName = slot.getAttribute('aria-label').split(' ')[0];
+
+      // Update yourChoice emoji and apply filter class for color
+      yourChoice.textContent = "🍦";
+
+      // Remove all flavor classes then add selected flavor class
+      yourChoice.className = "your-choice-icecream"; // reset classes
+      if(flavorClassMap[flavorName]) {
+        yourChoice.classList.add(flavorClassMap[flavorName]);
+      } else {
+        yourChoice.classList.add('flavor-vanilla');
+      }
+    });
+
+    // Accessibility: keyboard keys to select
+    slot.addEventListener('keydown', (e) => {
+      if(e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        slot.click();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
